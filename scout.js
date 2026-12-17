@@ -186,7 +186,7 @@
   /* ---------- knowledge base ---------- */
   var SITE_ID = "paintingbrighton.com";
   var KB = [
-    [/\b(discount|deal|offer|offers|special|coupon|promo|promotion|free room|one room|25%|percent off)\b/i, (Date.now() < Date.parse('2027-01-01T00:00:00-07:00') ? 'Two winter offers for projects booked by December 31, 2026, and you pick one. A: 25% off labor on painting projects (paint and materials not included). B: paint one room, get one room free, for residential interiors; the second room must be the same size or smaller, and only its walls and labor are free. They cannot be combined with each other or other discounts. Full terms are on the <a href="/offers/#free-room">offers page</a>.' : 'The winter offers ended December 31, 2026. Ask us about current pricing through a <a href="/free-estimate/">free estimate</a>.')],
+    [/\b(discount|deal|offer|offers|special|coupon|promo|promotion|percent off|1,000 off)\b/i, 'The current offer is $1,000 off interior painting, or $1,000 off exterior painting. Exceptions apply. Ask us which exceptions apply when you call or request your estimate. Details are on the <a href="/offers/">offer page</a>.'],
     [/\b(fort morgan|brush|wiggins|log lane|morgan county)\b/i, 'Yes. We paint Fort Morgan and the Morgan County towns along I-76, with jobs grouped into planned trips. See <a href="/painters-fort-morgan-co/">painters in Fort Morgan</a>.'],
     [/\b(sterling|logan county|merino|iliff)\b/i, 'Yes, Sterling and Logan County too, scheduled as multi-day trips. See <a href="/painters-sterling-co/">painters in Sterling</a>.'],
     [/\b(thermofoil|vinyl wrap|laminate|mdf|builder cabinet)/i, 'Some builder cabinets can be painted and some should not be. Thermofoil that is still bonded can take a bonding primer and enamel; peeling or bubbling film cannot. Our <a href="/guides/painting-thermofoil-and-builder-cabinets/">builder-cabinet guide</a> sorts it out by material.'],
@@ -198,7 +198,7 @@
     [/\b(wind|windy|dust|gust|open|plains|exposed)\b/i, 'Different from the foothills. Out here it blows steadily for hours rather than gusting, which skins a coating faster than the manufacturer intended and drives agricultural dust straight into a wet film. We move to a sheltered elevation, switch to brush and roller, or stop for the day. It occasionally costs a day and it is always the right call.'],
     [/\b(hoa|covenant|approval|palette|architectural|board)\b/i, 'Common in Brighton Crossing, Prairie Center and most of Todd Creek, and some communities want approval even for a similar shade. Check the covenants before you fall in love with a color. We prepare samples and the submission, and boards move faster than people expect when the paperwork arrives complete.'],
     [/\b(hardboard|masonite|siding|swollen|soft|bottom edge|cut end)\b/i, 'Classic finding on 1990s and 2000s corridor housing. Swollen soft bottom edges mean the hardboard is taking on water, usually because the cut ends were never sealed. Failed sections get replaced and every cut end sealed before coating; paint over a swollen board is a cosmetic delay.'],
-    [/\b(cost|price|how much|expensive|quote|budget)\b/i, 'Angi’s 2026 Denver cost data: exteriors roughly $1.55 to $4.10 a square foot, interiors about $2 to $6, cabinets about $30 to $60 per linear foot. Out here hail repair and the state of chalked builder paint move it more than square footage. Estimates are free, and the 25% off labor runs through December 31. <a href="/painting-cost-brighton-co/">Breakdown</a>.'],
+    [/\b(cost|price|how much|expensive|quote|budget)\b/i, 'Angi’s 2026 Denver cost data: exteriors roughly $1.55 to $4.10 a square foot, interiors about $2 to $6, cabinets about $30 to $60 per linear foot. Out here hail repair and the state of chalked builder paint move it more than square footage. Estimates are free, and the current offer is $1,000 off interior or exterior painting, with exceptions. <a href="/painting-cost-brighton-co/">Breakdown</a>.'],
     [/\b(cheap|cheaper|lowest|compare|bid.*(low|differ)|why.*(difference|gap))\b/i, 'Ask every bidder five things in writing: the insurance certificate, the prep itemized by surface, the exact product line and sheen, the coat count with primer separate, and whether they walked all four elevations for hail. The gap between quotes nearly always sits in one of those five.'],
     [/\b(fence|linear|perimeter|acreage|long run)\b/i, 'Fences out here are a volume question because the lots are bigger. Three things to settle before you collect quotes: one side or both, which roughly doubles it; solid or semi-transparent, and on fencing we usually push solid; and whether failed pickets and leaning posts are in scope. All three move the number a lot.'],
     [/\b(deck|stain|seal|railing|pergola)\b/i, 'Pour a cup of water on the boards. Beads means the seal is holding; soaks in means it is time. Clean, brighten to put the pH back, sand where the grain raised, then seal. Stain rather than paint on anything horizontal. Open-exposure decks out here often need attention every two to three years since nothing shades them.'],
@@ -415,15 +415,13 @@
     answers.ticket = Q.ticket;
     if (lo) {
       lo = Math.round(lo * c * z / 50) * 50; hi = Math.round(hi * c * z / 50) * 50;
-      var lod = Math.round(lo * .75 / 50) * 50, hid = Math.round(hi * .75 / 50) * 50;
       answers.ballpark = '$' + lo.toLocaleString() + ' - $' + hi.toLocaleString();
-      answers.ballpark_after_discount = '$' + lod.toLocaleString() + ' - $' + hid.toLocaleString();
       say('<div class="sc-ticket"><b>$' + lo.toLocaleString() + ' - $' + hi.toLocaleString() + '</b>' +
         '<span class="ln"><span>Project</span><span>' + (answers.project || '') + '</span></span>' +
         '<span class="ln"><span>Scope</span><span>' + (answers.size || answers.scope || '') + '</span></span>' +
         '<span class="ln"><span>Region</span><span>' + (answers.region || '') + '</span></span>' +
         '<span class="ln"><span>Ticket</span><span>' + Q.ticket + '</span></span>' +
-        '<small>Angi’s 2026 Denver range for this scope. With 25% off labor on projects booked by December 31, 2026, most of this scope lands around <strong>$' + lod.toLocaleString() + ' - $' + hid.toLocaleString() + '</strong>. Paint and materials are not included in the discount.</small></div>');
+        '<small>Angi’s 2026 Denver range for this scope, before any offer. The current offer is $1,000 off interior painting or $1,000 off exterior painting; exceptions apply, so ask us which ones when you call or request your estimate.</small></div>');
     } else {
       say('<div class="sc-ticket"><b>Walkthrough first</b><span class="ln"><span>Project</span><span>' + (answers.project || '') + '</span></span><span class="ln"><span>Ticket</span><span>' + Q.ticket + '</span></span><small>Commercial scopes get measured on site so the bid is line-item accurate rather than a guess.</small></div>');
     }
